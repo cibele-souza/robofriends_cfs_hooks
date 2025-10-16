@@ -26,10 +26,12 @@ class App extends Component {
 // using a list of names that we pick at a server to user as our users list
 // we use this list to update the state
   componentDidMount() {
-    fetch('https://jsonplaceholder.typicode.com/users')
-      .then(response => response.json())
-      .then (users => {this.setState ({ robots: users})});
+    // FETCH () : method that uses AJAX to get information from a server
+    fetch('https://jsonplaceholder.typicode.com/users') // responds with promisse
+      .then(response => response.json()) // takes the promisse, converts it into code usable in Javascript and responds with a promisse
+      .then (users => {this.setState ({ robots: users})}); // return the result of last promisse into users (uses it to set the state)
   }
+  
 
   onSearchChange = (event) => {
     this.setState({ searchfield: event.target.value })
